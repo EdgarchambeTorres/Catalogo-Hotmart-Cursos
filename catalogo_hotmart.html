@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - Premium</title>
+
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            /* Purple Theme */
+            --primary-color: #63229e;
+            /* Deep Purple */
+            --accent-color: #9d4edd;
+            /* Light Purple */
+            --bg-body: #f5f3f9;
+            --bg-card: #ffffff;
+            --text-main: #2d1b38;
+            --text-muted: #746380;
+            --border-light: #e5dcf0;
+            --badge-green: #059669;
+            --badge-green-bg: #d1fae5;
+            --badge-red: #e11d48;
+            --badge-red-bg: #ffe4e6;
+            --header-bg: rgba(99, 34, 158, 0.85);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Dark Theme overrides */
+        [data-theme="dark"] {
+            --primary-color: #c084fc;
+            --accent-color: #d8b4fe;
+            --bg-body: #0f0a15;
+            --bg-card: #1c1425;
+            --text-main: #f3e8fa;
+            --text-muted: #a78bfa;
+            --border-light: #3b2853;
+            --badge-green: #34d399;
+            --badge-green-bg: rgba(52, 211, 153, 0.1);
+            --badge-red: #fb7185;
+            --badge-red-bg: rgba(251, 113, 133, 0.1);
+            --header-bg: rgba(28, 20, 37, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header with Glassmorphism */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background 0.3s ease;
+        }
+
+        header .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header .logo-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        header .logo-text span {
+            color: #e9d5ff;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            /* Discord branding color */
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* Controls */
+        .controls-wrapper {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            background: transparent;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input-wrapper:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 34, 158, 0.1);
+        }
+
+        .search-input-wrapper i {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+
+        .search-input-wrapper input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: transparent;
+        }
+
+        .search-input-wrapper input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        .filters-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            appearance: none;
+            background-color: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 0.6rem 2.5rem 0.6rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239c8eaf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 16px;
+            transition: all 0.2s;
+            min-width: 200px;
+        }
+
+        .filter-select:hover,
+        .filter-select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .filter-select option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .btn-clear {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-body);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 0.6rem 1.25rem;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-left: auto;
+        }
+
+        .btn-clear:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .results-info {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Card Design */
+        @keyframes fadeInCard {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            opacity: 0;
+            animation: fadeInCard 0.5s ease-out forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            cursor: pointer;
+            height: 160px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .type-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-content {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .card-niche {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* Ensures they stay on left and right */
+            margin-top: auto;
+            flex-wrap: nowrap;
+            /* Prevents wrapping to next line */
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+            gap: 0.5rem;
+            /* Reduced gap */
+        }
+
+        .status-badge {
+            font-size: 0.65rem;
+            /* Smaller font to fit better */
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            /* Prevents text from breaking */
+        }
+
+        .status-active {
+            color: var(--badge-green);
+            background-color: var(--badge-green-bg);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+        }
+
+        .status-suspended {
+            color: var(--badge-red);
+            background-color: var(--badge-red-bg);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+        }
+
+        .btn-promote {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            background-color: transparent;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .btn-promote:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin-top: 3rem;
+            display: none;
+            /* hidden by default */
+        }
+
+        .btn-load-more {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(99, 34, 158, 0.3);
+        }
+
+        .btn-load-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 34, 158, 0.4);
+            background: var(--accent-color);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px dashed var(--border-light);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .filters-container {
+                flex-direction: column;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+
+            .btn-clear {
+                width: 100%;
+                justify-content: center;
+                margin-left: 0;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+
+            .header-actions {
+                gap: 0.5rem;
+            }
+
+            .discord-btn span {
+                display: none;
+                /* Hide text on mobile for space */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-text">
+                <i class="ph-fill ph-graduation-cap" style="color: #e9d5ff; font-size: 1.8rem;"></i>
+                Hotmart <span>Catálogo Cursos</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="https://discord.gg/cpUhPJ33SY" target="_blank" class="discord-btn" title="Únete a nuestro Discord">
+                <i class="ph-fill ph-discord-logo" style="font-size: 1.2rem;"></i> <span>Discord</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+                <i class="ph-fill ph-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="controls-wrapper" data-aos="fade-down">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="¿Qué curso estás buscando?">
+                </div>
+            </div>
+
+            <div class="filters-container">
+                <select class="filter-select" id="statusFilter">
+                    <option value="all">Todos los estatus</option>
+                    <option value="Ventas activas">Ventas activas</option>
+                    <option value="Ventas suspendidas">Ventas suspendidas</option>
+                </select>
+
+                <select class="filter-select" id="formatFilter">
+                    <option value="all">Todos los formatos</option>
+                    <option value="Curso online">Curso online</option>
+                    <option value="Ebook">Ebook</option>
+                </select>
+
+                <select class="filter-select" id="nicheFilter">
+                    <option value="all">Todos los nichos</option>
+                    <option value="Salud y Deportes">Salud y Deportes</option>
+                    <option value="Finanzas e Inversiones">Finanzas e Inversiones</option>
+                    <option value="Relaciones">Relaciones</option>
+                    <option value="Negocios y Carrera">Negocios y Carrera</option>
+                    <option value="Espiritualidad">Espiritualidad</option>
+                    <option value="Educación">Educación</option>
+                </select>
+
+                <button class="btn-clear" id="clearFiltersBtn">
+                    <i class="ph ph-x-circle"></i> Limpiar
+                </button>
+            </div>
+        </div>
+
+        <div class="results-info" id="resultsInfo" data-aos="fade-right">
+            <i class="ph ph-books"></i> Mostrando 32 cursos
+        </div>
+
+        <div class="grid" id="course-grid">
+            <!-- Cards will be injected by JavaScript -->
+        </div>
+
+        <div class="load-more-container" id="loadMoreContainer">
+            <button class="btn-load-more" id="loadMoreBtn">
+                Cargar más cursos <i class="ph-bold ph-caret-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 600,
+            once: true,
+            offset: 50
+        });
+
+        // Theme Toggle Logic (Dark Mode)
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                themeIcon.classList.replace('ph-sun', 'ph-moon');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+        });
+
+        // 32 courses data with exact URLs
+        const courses = [
+            { id: "7728857", title: "Auditoría Forense Digital y Respuesta a Incidentes", image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/N105814416B", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/8615A105814437" },
+            { id: "7596388", title: "Ciberseguridad y Ciberdefensa", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/X105476430H", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1676C105476451" },
+            { id: "7832058", title: "Coaching Ejecutivo", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/F106034962W", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/7459C106034983" },
+            { id: "7811397", title: "Coaching, PNL e Inteligencia Emocional", image: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Relaciones", checkoutUrl: "https://go.hotmart.com/L105989989X", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/2822C105990010" },
+            { id: "7729787", title: "Compliance Ambiental y Evaluación de Riesgos ESG", image: "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/Y105816829G", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9429C105816850" },
+            { id: "7788124", title: "Control de Gestión", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/V105903042G", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9835C105903063" },
+            { id: "7575829", title: "Desarrollo de Proyectos de Investigación", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Educación", checkoutUrl: "https://go.hotmart.com/U105418186B", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/5802D105418207" },
+            { id: "7688883", title: "Desarrollo de Tesis de Investigación", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Educación", checkoutUrl: "https://go.hotmart.com/V105509865X", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9338D105509886" },
+            { id: "8235410", title: "Didáctica de la Lengua y la Literatura", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Educación", checkoutUrl: "https://go.hotmart.com/Q101863325V", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/2835D101863346" },
+            { id: "7847801", title: "Dirección de Empresas", image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/I105612024G", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/8368D105612045" },
+            { id: "7739831", title: "Dirección de Operaciones", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/R105838284U", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9628D105838305" },
+            { id: "7778686", title: "Dirección de Personas", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/C105919854K", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/8309D105919875" },
+
+            { id: "7744703", title: "Dirección de Proyectos", image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/I105849672X", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/6747D105849693" },
+            { id: "7840817", title: "Dirección Financiera", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Finanzas e Inversiones", checkoutUrl: "https://go.hotmart.com/G106053708N", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/8393D106053729" },
+            { id: "6178654", title: "Educación en Ciencias de la Salud", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/I101705021X", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/3250E101705042" },
+            { id: "7602534", title: "Enfermería en Cardiología", image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/X105493110E", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/0386E105493131" },
+            { id: "7614699", title: "Enfermería Pediátrica", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/R105524672L", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/7638E105524693" },
+            { id: "5721618", title: "Evaluación e Intervención ABA en Trastorno del Espectro Autista", image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/Y100356787D", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/6002E100356808" },
+            { id: "7838539", title: "Finanzas Corporativas", image: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Finanzas e Inversiones", checkoutUrl: "https://go.hotmart.com/M106049053W", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/6144F106049074" },
+            { id: "7761119", title: "Gestión de la Innovación", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/D105885896V", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1068G105885917" },
+            { id: "7635951", title: "Marketing Digital", image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/T105577707B", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1887M105577728" },
+            { id: "7674630", title: "Marketing Estratégico", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/L105682828W", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1697M105682849" },
+            { id: "7825930", title: "Metodologías Ágiles", image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/P106021572Y", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9432M106021593" },
+            { id: "6295762", title: "Nutrición y Alimentación para El Rendimiento Deportivo y Salud", image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/V102027440Y", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/5624N102027461" },
+
+            { id: "7791788", title: "PPA en Dirección de Marketing", image: "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/Y105950995S", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/5667P105951016" },
+            { id: "7787327", title: "PPA en Habilidades Profesionales y Liderazgo", image: "https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/H105941672S", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9354P105941693" },
+            { id: "7778385", title: "PPA en Marketing Digital", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Negocios y Carrera", checkoutUrl: "https://go.hotmart.com/S105923832T", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/9865P105923853" },
+            { id: "7621007", title: "Psicología Clínica", image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/H105540533S", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/6508P105540554" },
+            { id: "5483703", title: "Redacción de Artículos Científicos", image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Educación", checkoutUrl: "https://go.hotmart.com/Q99622319J", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/4823R99622340" },
+            { id: "6338799", title: "Salud Mental y Psiquiatría", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Salud y Deportes", checkoutUrl: "https://go.hotmart.com/X102150822B", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/5979S102150843" },
+            { id: "7780685", title: "Técnicas de Comunicación y Persuasión", image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Relaciones", checkoutUrl: "https://go.hotmart.com/O105928106W", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1453T105928127" },
+            { id: "7724242", title: "Trabajo Social ante la Violencia de Género", image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=400&q=80", status: "Ventas activas", format: "Curso online", niche: "Educación", checkoutUrl: "https://go.hotmart.com/H105803260P", affiliateUrl: "https://affiliate.hotmart.com/affiliate-recruiting/view/1952T105803281" }
+        ];
+
+        const grid = document.getElementById('course-grid');
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const formatFilter = document.getElementById('formatFilter');
+        const nicheFilter = document.getElementById('nicheFilter');
+        const clearBtn = document.getElementById('clearFiltersBtn');
+        const resultsInfo = document.getElementById('resultsInfo');
+        const loadMoreContainer = document.getElementById('loadMoreContainer');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+        let currentFilteredData = [];
+        let itemsToShow = 12;
+
+        function renderCourses(data, append = false) {
+            if (!append) {
+                grid.innerHTML = '';
+            }
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" data-aos="fade-in">
+                        <i class="ph ph-magnifying-glass-minus"></i>
+                        <h3>No se encontraron cursos</h3>
+                        <p>Intenta ajustar los filtros o el término de búsqueda</p>
+                    </div>
+                `;
+                resultsInfo.innerHTML = '<i class="ph ph-warning-circle"></i> 0 resultados';
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            resultsInfo.innerHTML = `<i class="ph ph-books"></i> Mostrando ${data.length} curso${data.length !== 1 ? 's' : ''}`;
+
+            // Handle Pagination
+            const dataToRender = data.slice(append ? itemsToShow - 12 : 0, itemsToShow);
+
+            dataToRender.forEach((course, index) => {
+                const statusClass = course.status === "Ventas activas" ? "status-active" : "status-suspended";
+                const statusIcon = course.status === "Ventas activas" ? "ph-check-circle" : "ph-pause-circle";
+
+                const cardHTML = `
+                    <div class="card" style="animation-delay: ${(index % 12) * 0.05}s;">
+                        <a href="${course.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="card-img-wrapper">
+                            <img src="${course.image}" alt="${course.title}">
+                            <span class="type-badge">
+                                <i class="ph-fill ph-video-camera"></i> ${course.format}
+                            </span>
+                        </a>
+                        <div class="card-content">
+                            <div class="card-id"><i class="ph ph-hash"></i> ${course.id}</div>
+                            <h3 class="card-title">${course.title}</h3>
+                            <div class="card-niche"><i class="ph-fill ph-bookmark-simple"></i> ${course.niche}</div>
+                            <div class="card-footer">
+                                <span class="status-badge ${statusClass}"><i class="ph-fill ${statusIcon}"></i> ${course.status}</span>
+                                <a href="${course.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="btn-promote">Promocionar <i class="ph-bold ph-arrow-up-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+
+            // AOS is no longer needed for dynamic cards, using CSS animation.
+
+            // Show/Hide Load More Button
+            if (itemsToShow < data.length) {
+                loadMoreContainer.style.display = 'block';
+            } else {
+                loadMoreContainer.style.display = 'none';
+            }
+        }
+
+        function filterCourses() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const statusVal = statusFilter.value;
+            const formatVal = formatFilter.value;
+            const nicheVal = nicheFilter.value;
+
+            currentFilteredData = courses.filter(course => {
+                const matchSearch = course.title.toLowerCase().includes(searchTerm) || course.id.includes(searchTerm);
+                const matchStatus = statusVal === 'all' || course.status === statusVal;
+                const matchFormat = formatVal === 'all' || course.format === formatVal;
+                const matchNiche = nicheVal === 'all' || course.niche === nicheVal;
+
+                return matchSearch && matchStatus && matchFormat && matchNiche;
+            });
+
+            itemsToShow = 12; // Reset pagination on filter
+            renderCourses(currentFilteredData, false);
+        }
+
+        function clearFilters() {
+            searchInput.value = '';
+            statusFilter.value = 'all';
+            formatFilter.value = 'all';
+            nicheFilter.value = 'all';
+            filterCourses();
+        }
+
+        function loadMore() {
+            itemsToShow += 12;
+            renderCourses(currentFilteredData, true);
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterCourses);
+        statusFilter.addEventListener('change', filterCourses);
+        formatFilter.addEventListener('change', filterCourses);
+        nicheFilter.addEventListener('change', filterCourses);
+        clearBtn.addEventListener('click', clearFilters);
+        loadMoreBtn.addEventListener('click', loadMore);
+
+        // Initial setup
+        currentFilteredData = [...courses];
+        renderCourses(currentFilteredData, false);
+    </script>
+</body>
+
+</html>
